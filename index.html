@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artificial Intelligence and Applications (BTIT13602)</title>
+<meta name="description" content="Course page for Artificial Intelligence and Applications, B.Tech Semester VI, SCET Surat. Units, class notes, labs and books.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FBF5E6;--grid:#EFE4CB;--teal:#1E7C74;--coral:#E86A4F;--mustard:#EDB83D;--sky:#8CCBEA;--leaf:#8DB66B;--ink:#3B3128;--soft:#6B5D4F;
+--head:'Young Serif',Georgia,serif;--body:'Atkinson Hyperlegible',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:18px/1.6 var(--body);color:var(--ink);background:var(--paper);
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.2;margin:0}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:.6rem}
+p{margin:0 0 1rem;max-width:64ch}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;gap:6px 20px;align-items:center;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+nav b{font-family:var(--head);font-weight:400;margin-right:auto}
+nav a{text-decoration:none;color:var(--ink);font-size:16px;padding:2px 4px}
+nav a:hover{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:3px}
+.btn{display:inline-block;font:700 17px var(--body);color:var(--ink);background:var(--coral);border:2px solid var(--ink);border-radius:10px;padding:9px 18px;cursor:pointer;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.alt{background:var(--paper)}
+.btn.sm{font-size:15px;padding:5px 12px;box-shadow:2px 2px 0 var(--ink)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:48px 0 40px;position:relative}
+.hero h1{font-size:clamp(2.3rem,6vw,3.8rem)}
+.hero .sub{font-size:1.25rem;margin:14px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 22px;padding:0;list-style:none}
+.tags li{background:var(--mustard);border:2px solid var(--ink);border-radius:20px;padding:1px 12px;font-size:15px}
+.card{background:#fffdf6;border:2px solid var(--ink);border-radius:16px;box-shadow:5px 5px 0 var(--ink);padding:20px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:14px auto;aspect-ratio:1}
+.board button,.board i{border-radius:12px;font:2rem var(--head)}
+.board button{background:var(--teal);color:var(--paper);border:2px solid var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:transform .15s}
+.board button:hover{transform:rotate(-2deg)}
+.board i{border:2px dashed var(--grid)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.status{text-align:center;min-height:3em;margin:12px 0 0;font-size:16px;max-width:none}
+.float{position:absolute;font:3rem var(--head);color:var(--ink);pointer-events:none;animation:bob 6s ease-in-out infinite}
+.f1{left:-4px;top:6px;color:var(--coral);transform:rotate(-12deg)}
+.f2{right:2px;bottom:-6px;color:var(--teal);animation-delay:-3s}
+@keyframes bob{50%{translate:0 -12px}}
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:20px}
+.bar{display:flex;height:26px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin:8px 0}
+.bar span{font-size:13px;display:grid;place-items:center;border-right:2px solid var(--ink);color:var(--ink)}
+.bar span:last-child{border:0}
+.co{display:grid;grid-template-columns:48px 1fr;gap:4px 10px;align-items:center;margin:10px 0;font-size:16px}
+.co em{font-style:normal;font-weight:700}
+.co div{grid-column:2;height:8px;background:var(--grid);border-radius:4px}
+.co div i{display:block;height:100%;background:var(--teal);border-radius:4px}
+.part{margin:28px 0 10px;font-size:1.3rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.tile{text-align:left;font:inherit;color:var(--paper);background:var(--teal);border:2px solid var(--ink);border-radius:14px;padding:12px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);position:relative;min-height:112px}
+.tile:nth-child(3n+1){transform:rotate(-.8deg)}.tile:nth-child(3n){transform:rotate(.8deg)}
+.tile[aria-pressed=true]{background:var(--coral);color:var(--ink)}
+.tile .n{font:2.2rem/1 var(--head);display:block}
+.tile .h{position:absolute;right:10px;top:10px;background:var(--mustard);color:var(--ink);border-radius:12px;padding:0 9px;font-size:14px;border:2px solid var(--ink)}
+.tile .t{display:block;margin-top:6px;font-size:16px;line-height:1.3}
+#panel{margin-top:24px;border-radius:16px;border:2px solid var(--ink);background:#fffdf6;padding:22px;box-shadow:5px 5px 0 var(--ink)}
+#panel h3{font-size:1.6rem;margin-bottom:6px}
+#panel .q{font-size:1.15rem;color:var(--teal);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+#panel ul,.labs ul{margin:6px 0 0;padding-left:20px}
+.note{background:var(--paper);border:2px dashed var(--soft);border-radius:10px;padding:10px 14px;font-size:16px}
+.play{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.jugs{display:flex;gap:22px;justify-content:center;align-items:flex-end;margin:14px 0}
+.jug{width:84px;text-align:center}
+.jug div{border:2px solid var(--ink);border-top:0;border-radius:0 0 18px 18px;background:var(--paper);height:150px;display:flex;align-items:flex-end;overflow:hidden}
+.jug .w{width:100%;background:var(--sky);transition:height .4s}
+.jug:first-child div{height:90px}
+.jug b{font-size:15px}
+.mem{display:grid;grid-template-columns:54px 1fr;gap:4px 8px;align-items:center;font-size:15px;margin:10px 0}
+.mem div{height:14px;background:var(--grid);border-radius:7px;overflow:hidden}
+.mem i{display:block;height:100%;transition:width .2s}
+.fan{display:block;width:60px;height:60px;margin:8px auto;border:2px solid var(--ink);border-radius:50%;background:var(--sky);position:relative;animation:spin 1s linear infinite;animation-play-state:paused}
+.fan:before,.fan:after{content:"";position:absolute;left:50%;top:6px;width:10px;height:22px;margin-left:-5px;background:var(--paper);border:2px solid var(--ink);border-radius:50%}
+.fan:after{top:auto;bottom:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+input[type=range]{width:100%;accent-color:var(--teal)}
+.labs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.labs .card{box-shadow:4px 4px 0 var(--teal)}
+.books li,.res li{margin-bottom:6px}
+.teacher{display:grid;grid-template-columns:280px 1fr;gap:36px;align-items:center}
+.photo{background:#fffdf6;border:2px solid var(--ink);padding:12px 12px 40px;transform:rotate(-3deg);box-shadow:5px 5px 0 var(--ink);position:relative;aspect-ratio:4/5}
+.photo:before{content:"";position:absolute;top:-14px;left:50%;width:90px;height:26px;margin-left:-45px;background:var(--mustard);opacity:.9;transform:rotate(2deg)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1}
+.photo span{position:absolute;inset:12px 12px 40px;display:grid;place-items:center;background:var(--sky);font:4rem var(--head)}
+blockquote{margin:14px 0;padding-left:16px;border-left:5px solid var(--coral);font:1.25rem/1.4 var(--head)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;padding:0;list-style:none;margin:14px 0}
+.stats li{background:var(--leaf);border:2px solid var(--ink);border-radius:10px;padding:4px 12px;font-size:16px}
+.contact{background:var(--teal);color:var(--paper);border-top:2px solid var(--ink)}
+.contact h2{color:var(--paper)}
+footer{padding:20px;text-align:center;font-size:15px;color:var(--soft)}
+@media(max-width:760px){.hero,.teacher{grid-template-columns:1fr}.photo{max-width:240px;margin:0 auto}.float{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>AI and Applications</b>
+<a href="#play">Play</a><a href="#course">Course</a><a href="#units">Units</a><a href="#labs">Labs</a><a href="#books">Books</a><a href="#teacher">Instructor</a></div></nav>
+
+<main>
+<div class="wrap">
+<header class="hero" id="top">
+<span class="float f1" aria-hidden="true">&#9819;</span><span class="float f2" aria-hidden="true">8</span>
+<div>
+<h1>Artificial Intelligence and Applications</h1>
+<p class="sub">How do you teach a machine to find its way?</p>
+<ul class="tags"><li>BTIT13602</li><li>B.Tech Semester VI</li><li>Professional Core</li><li>SCET, Surat</li></ul>
+<p>You solve a sliding puzzle by trying things and noticing what works. A computer has to be told how to try. That small difference is this whole course.</p>
+<div class="row" style="justify-content:flex-start"><a class="btn" href="#units">See the units</a><a class="btn alt" href="https://youtube.com/playlist?list=PLlElmXUGYSD-PBi9_wRPdYWpPnNXLq6Kv&si=E_OexjI_pqJ5-Oko" target="_blank" rel="noopener">Watch the lectures</a></div>
+</div>
+<div class="card" id="play">
+<h2 style="font-size:1.4rem">Try this first</h2>
+<p style="margin:0">Slide the tiles into order, 1 to 8.</p>
+<div class="board" id="board" role="group" aria-label="Eight puzzle"></div>
+<div class="row"><button class="btn sm alt" id="shuf">Shuffle</button><button class="btn sm" id="solve">Show me how a machine solves it</button></div>
+<p class="status" id="pst" aria-live="polite">Tap a tile next to the gap to slide it.</p>
+</div>
+</header>
+</div>
+
+<section id="course"><div class="wrap">
+<h2>Before you start</h2>
+<p>Every unit here begins with a question. Some have answers you can prove. Some are still being argued about by researchers. You will meet both kinds.</p>
+<p>The course has 45 teaching hours and 2 lab hours every week. You should be comfortable with Data Structures and Discrete Mathematics.</p>
+<div class="glance">
+<div class="card"><h3>Where the 150 marks go</h3>
+<p style="margin:6px 0 0;font-size:16px">Theory: 100 marks</p>
+<div class="bar" role="img" aria-label="Theory 60 exam, 25 continuous assessment 1, 15 continuous assessment 2"><span style="width:60%;background:var(--sky)">Exam 60</span><span style="width:25%;background:var(--mustard)">CA1 25</span><span style="width:15%;background:var(--leaf)">15</span></div>
+<p style="margin:6px 0 0;font-size:16px">Practical: 50 marks</p>
+<div class="bar" role="img" aria-label="Practical 30 exam, 20 lab work"><span style="width:60%;background:var(--sky)">Practical exam 30</span><span style="width:40%;background:var(--coral)">Lab work 20</span></div>
+<p style="font-size:15px;color:var(--soft);margin:8px 0 0">CA1 is assignments and tests. CA2 is class sincerity and self-learning. Lab work is regular submission and viva.</p></div>
+<div class="card"><h3>By the end you can</h3><div id="cos"></div></div>
+</div></div></section>
+
+<section id="units" style="background:rgba(30,124,116,.08);border-block:2px solid var(--ink)"><div class="wrap">
+<h2>Ten units, forty-five hours</h2>
+<p>Tap a unit to see its topics and class notes. Notes are added after each topic is discussed in class.</p>
+<div id="tiles"></div>
+<div id="panel" aria-live="polite"></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Play with the ideas</h2>
+<p>Two small toys from the units ahead. Fiddle with them before you read the theory.</p>
+<div class="play">
+<div class="card"><h3>Water jug (Unit 2)</h3>
+<p style="font-size:16px;margin:6px 0 0">You have a 3 L jug and a 5 L jug and a tap. Get exactly 4 L into the 5 L jug.</p>
+<div class="jugs" id="jugs"></div>
+<div class="row" id="jb"></div>
+<p class="status" id="jmsg" aria-live="polite"></p></div>
+<div class="card"><h3>Fuzzy fan (Unit 7)</h3>
+<p style="font-size:16px;margin:6px 0 0">A normal rule says "hot means fan on". Fuzzy logic lets a room be a little cold, a little warm and a little hot at the same time.</p>
+<label for="temp" style="display:block;margin-top:10px">Room temperature: <b id="tv">28</b> &deg;C</label>
+<input type="range" id="temp" min="0" max="45" value="28">
+<div class="mem"><span>Cold</span><div><i id="mc" style="background:var(--sky)"></i></div><span>Warm</span><div><i id="mw" style="background:var(--mustard)"></i></div><span>Hot</span><div><i id="mh" style="background:var(--coral)"></i></div></div>
+<i class="fan" id="fan"></i>
+<p class="status" id="fv"></p></div>
+</div></div></section>
+
+<section id="labs"><div class="wrap">
+<h2>The 15 lab experiments</h2>
+<p>You will use Python, SWI-Prolog, NLTK and WEKA. All of them are free.</p>
+<div class="labs">
+<div class="card"><h3>Search and games</h3><ul><li>1. Water Jug Problem</li><li>2. BFS on 8-puzzle or Water Jug</li><li>3. DFS on 8-puzzle or Water Jug</li><li>4. A* algorithm</li><li>5. Single player game with rules</li><li>6. Two player game with adversarial search</li></ul></div>
+<div class="card"><h3>Prolog</h3><ul><li>7. Basic syntax and structure</li><li>8. Operators and input output</li><li>9. Cut, fail and repeat</li><li>10. Kinship relations</li><li>11. List operations: member, size, nth, last, delete, append, reverse</li></ul></div>
+<div class="card"><h3>Systems and models</h3><ul><li>12. Expert system for medical diagnosis</li><li>13. Basic NLTK functions</li><li>14. Bayesian classifier in WEKA</li><li>15. Fuzzy temperature controller</li></ul></div>
+</div></div></section>
+
+<section id="books" style="background:rgba(237,184,61,.18);border-block:2px solid var(--ink)"><div class="wrap">
+<h2>Books and free courses</h2>
+<div class="two">
+<div><h3 style="font-size:1.2rem">Reference books</h3><ul class="books">
+<li><b>Artificial Intelligence</b>, Elaine Rich and Kevin Knight, Tata McGraw-Hill</li>
+<li><b>Artificial Intelligence: A Modern Approach</b>, Stuart Russell and Peter Norvig, Pearson</li>
+<li><b>Knowledge Representation and Reasoning</b>, Ron Brachman and Hector Levesque, Morgan Kaufmann</li>
+<li><b>Introduction to AI and Expert Systems</b>, Dan W. Patterson, PHI Learning</li>
+<li><b>Fuzzy Logic: An Introductory Course for Engineering Students</b>, Enric Trillas and Luka Eciolaza, Springer</li>
+<li><b>Introduction to Turbo PROLOG</b>, Carl Townsend, BPB Publications</li>
+<li><b>PROLOG Programming for Artificial Intelligence</b>, Ivan Bratko, Addison-Wesley</li></ul>
+<p style="font-size:15px;color:var(--soft)">Please use the latest editions.</p></div>
+<div><h3 style="font-size:1.2rem">Free and open</h3><ul class="res">
+<li><a href="https://nptel.ac.in/courses/106102220" target="_blank" rel="noopener">NPTEL: An Introduction to Artificial Intelligence</a></li>
+<li><a href="https://nptel.ac.in/courses/106106126" target="_blank" rel="noopener">NPTEL: Artificial Intelligence: Introduction</a></li>
+<li><a href="https://youtube.com/playlist?list=PLlElmXUGYSD-PBi9_wRPdYWpPnNXLq6Kv&si=E_OexjI_pqJ5-Oko" target="_blank" rel="noopener">Full video lecture playlist</a></li>
+<li>Software: Python NLTK, Prolog, WEKA</li></ul></div>
+</div></div></section>
+
+<section id="teacher"><div class="wrap">
+<h2>Meet your instructor</h2>
+<div class="teacher">
+<div class="photo"><span aria-hidden="true">BS</span><img src="prof-bhumika.jpg" alt="Prof. Bhumika Shah" onerror="this.style.display='none'"></div>
+<div>
+<h3 style="font-size:1.7rem">Prof. Bhumika Shah</h3>
+<p style="margin:2px 0;color:var(--soft)">Assistant Professor, Department of Artificial Intelligence and Data Science (IT), SCET, Surat</p>
+<blockquote>I would rather see you stuck on something interesting than finished with something boring.</blockquote>
+<p>I have been teaching computer engineering for 21 years, mostly AI, NLP, image processing and compiler design. I have guided many student projects from a rough idea to a published paper.</p>
+<p>My current question is whether a machine can learn to read the language of dreams and nightmares. It needs NLP, a little psychology and a lot of patience.</p>
+<ul class="stats"><li>21 years teaching</li><li>11+ papers</li><li>200+ citations</li></ul>
+<p style="font-size:16px">Outside class: reading, writing, theatre, and building ideas.</p>
+</div></div></div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+<h2>Stuck on something? Say hello.</h2>
+<p>Questions on a topic, a project idea or a research thought are all welcome. Find me between periods, or write to me.</p>
+<div class="row" style="justify-content:flex-start">
+<a class="btn" href="https://bhumikaa7981.github.io/meet-bhumika/#connect">Visit my home page</a>
+<a class="btn alt" href="mailto:bhumika.shah@scet.ac.in">Send an email</a></div>
+</div></section>
+</main>
+<footer>Designed and developed by Prof. Bhumika Shah, Sarvajanik College of Engineering and Technology, Surat.</footer>
+
+<script>
+/* ---------- UNIT DATA: add class notes as ['Title','notes/unit01/file.pdf'] in the last list of a unit ---------- */
+const U=[
+[1,'Introduction to AI',3,0,'Can a machine think? Alan Turing asked in 1950 and people still argue about it.',['What AI is and what problems it tries to solve','Task domains: everyday, formal and expert tasks','A short history of AI','The Turing test','Ethics and risks of AI systems'],[]],
+[2,'Problems as State Space Search',4,0,'Every puzzle is secretly a map. The trick is drawing it.',['Defining a problem as state space search','Looking at the characteristics of a problem','Water Jug, N-queens, 8-puzzle, Tic-Tac-Toe','Travelling Salesman, Missionaries and Cannibals','Production systems'],[]],
+[3,'Search Strategies',7,0,'Asking for directions to Ahmedabad is easy with a map. What if you have no map and no phone?',['Breadth-first and depth-first search','Heuristic function, Greedy best-first, A*','Hill climbing: local and global maxima, ridge, plateau','Simulated annealing and local beam search','Problem reduction, AND-OR search, Means-Ends Analysis','Constraint satisfaction problems'],[]],
+[4,'Adversarial Search',4,0,'How do you plan a move when someone is trying hard to ruin it?',['Multiplayer games and zero-sum games','Game tree and the minimax algorithm','Alpha-beta pruning','Expectimax search','Cutting off search and quiescence search'],[]],
+[5,'Knowledge Representation and Reasoning',4,1,'Knowing a fact is one thing. Using it to work out a new fact is the real skill.',['Issues and approaches in knowledge representation','Propositional logic, inference and deduction','Predicate logic and unification','Resolution by refutation','Rule based systems, forward and backward reasoning','Non-monotonic reasoning'],[]],
+[6,'Prolog Programming',4,1,'Write down the facts, ask a question, and let the machine search for the answer.',['Syntax, variables and control structures','Arithmetic operators','Representing facts and rules, matching','Negation as failure and search strategy','Backtracking, cut, fail and repeat','Basic list operations'],[]],
+[7,'Probabilistic and Statistical Reasoning',6,1,'How sure is sure enough? A doctor, a weather app and a spam filter all have to decide.',['Acting under uncertainty and basic probability','Inference using full joint distributions','Independence, Bayes rule and its use','Bayesian networks, conditional independence, Markov blanket','Dempster-Shafer theory','Fuzzy sets, membership functions and fuzzy inference','Fuzzy temperature controller and fuzzy washing machine'],[]],
+[8,'Expert Systems',5,2,'Can you bottle the knowledge of an expert and hand it to everyone?',['Representing and using domain knowledge','Expert system shells and explanation','Knowledge acquisition and limitations','Case studies: MYCIN, CaDet, DXplain'],[]],
+[9,'Natural Language Processing',4,2,'You read "I saw her duck" and picked a meaning in a blink. A machine has to be taught how.',['Morphological analysis','Syntactic processing','Semantic analysis','Discourse and pragmatic processing','Search engines, spell checking, translation, chatbots'],[]],
+[10,'Common Sense Reasoning',4,2,'A child knows a dropped glass will break. Nobody ever wrote that down for her.',['Representing qualitative information','Reasoning with qualitative information','Common sense ontologies','Memory organisation','Case based reasoning'],[]]
+];
+const parts=['Searching for answers (Units 1 to 4)','Knowing and reasoning (Units 5 to 7)','Putting it to work (Units 8 to 10)'];
+const $=id=>document.getElementById(id);
+$('tiles').innerHTML=parts.map((p,k)=>`<h3 class="part">${p}</h3><div class="tiles">`+U.filter(u=>u[3]===k).map(u=>`<button class="tile" aria-pressed="false" data-u="${u[0]}"><span class="n">${u[0]}</span><span class="h">${u[2]} hrs</span><span class="t">${u[1]}</span></button>`).join('')+'</div>').join('');
+function show(n){const u=U[n-1];
+document.querySelectorAll('.tile').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u==n));
+$('panel').innerHTML=`<h3>Unit ${u[0]}: ${u[1]}</h3><p class="q">${u[4]}</p><div class="two"><div><b>Topics</b><ul>${u[5].map(t=>`<li>${t}</li>`).join('')}</ul></div><div><b>Class notes</b>${u[6].length?`<ul>${u[6].map(f=>`<li><a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a></li>`).join('')}</ul>`:'<p class="note" style="margin-top:8px">Notes for this unit will appear here after we discuss the topics in class.</p>'}</div></div>`}
+$('tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(b)show(+b.dataset.u)});show(1);
+
+const CO=[['CO1',10,'Break a complex problem down and write it as state space search'],['CO2',25,'Use uninformed, heuristic and adversarial search on real problems'],['CO3',20,'Write predicates and rules for real life problems'],['CO4',15,'Reason with uncertain knowledge'],['CO5',10,'Build a rule based expert system'],['CO6',20,'Write list programs in Prolog']];
+$('cos').innerHTML=CO.map(c=>`<div class="co"><em>${c[0]}</em><span>${c[2]} (${c[1]}%)</span><div><i style="width:${c[1]*4}%"></i></div></div>`).join('');
+
+/* ---------- 8 puzzle with A* ---------- */
+const G='123456780';let S=G,busy=false;
+const nb=i=>{const r=[],x=i%3,y=i/3|0;if(x>0)r.push(i-1);if(x<2)r.push(i+1);if(y>0)r.push(i-3);if(y<2)r.push(i+3);return r};
+const mv=(s,t)=>{const b=s.indexOf('0'),a=s.split('');a[b]=a[t];a[t]='0';return a.join('')};
+const h=s=>{let d=0;for(let i=0;i<9;i++){const v=+s[i];if(v){const g=v-1;d+=Math.abs(i%3-g%3)+Math.abs((i/3|0)-(g/3|0))}}return d};
+function draw(){$('board').innerHTML=[...S].map((v,i)=>v==='0'?'<i></i>':`<button data-i="${i}" aria-label="Tile ${v}">${v}</button>`).join('')}
+function shuffle(){S=G;let last=-1;for(let k=0;k<22;k++){const b=S.indexOf('0'),o=nb(b).filter(i=>i!==last);last=b;S=mv(S,o[Math.random()*o.length|0])}draw();$('pst').textContent='Tap a tile next to the gap to slide it.'}
+$('board').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;const i=+b.dataset.i;if(nb(S.indexOf('0')).includes(i)){S=mv(S,i);draw();$('pst').textContent=S===G?'Solved! Now watch how a machine does it from a fresh shuffle.':'Keep going.'}});
+$('shuf').onclick=()=>{if(!busy)shuffle()};
+$('solve').onclick=()=>{if(busy||S===G)return;busy=true;$('pst').textContent='Thinking...';
+setTimeout(()=>{const g={[S]:0},from={},open=[[h(S),S]];let n=0;
+while(open.length){let k=0;for(let i=1;i<open.length;i++)if(open[i][0]<open[k][0])k=i;const c=open.splice(k,1)[0][1];n++;if(c===G)break;
+for(const t of nb(c.indexOf('0'))){const m=mv(c,t),ng=g[c]+1;if(g[m]===undefined||ng<g[m]){g[m]=ng;from[m]=c;open.push([ng+h(m),m])}}}
+const path=[];let c=G;while(c!==S){path.push(c);c=from[c]}path.reverse();
+$('pst').textContent=`A* found a ${path.length} move answer after looking at ${n} positions. A person tries a handful.`;
+let i=0;const t=setInterval(()=>{S=path[i++];draw();if(i>=path.length){clearInterval(t);busy=false}},380)},30)};
+shuffle();
+
+/* ---------- water jug ---------- */
+let J=[0,0],mc=0;const cap=[3,5];
+function jd(){$('jugs').innerHTML=J.map((v,i)=>`<div class="jug"><div><span class="w" style="height:${v/cap[i]*100}%"></span></div><b>${cap[i]} L jug: ${v} L</b></div>`).join('');
+$('jmsg').textContent=J[1]===4?`Done in ${mc} moves. The shortest way takes 6. That final arrangement is called a goal state.`:`Moves so far: ${mc}. Goal: 4 L in the 5 L jug.`}
+const acts=[['Fill 3 L',()=>J[0]=3],['Fill 5 L',()=>J[1]=5],['Empty 3 L',()=>J[0]=0],['Empty 5 L',()=>J[1]=0],['Pour 3 into 5',()=>{const t=Math.min(J[0],5-J[1]);J[0]-=t;J[1]+=t}],['Pour 5 into 3',()=>{const t=Math.min(J[1],3-J[0]);J[1]-=t;J[0]+=t}]];
+$('jb').innerHTML=acts.map((a,i)=>`<button class="btn sm alt" data-a="${i}">${a[0]}</button>`).join('')+'<button class="btn sm" data-a="r">Start over</button>';
+$('jb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='r'){J=[0,0];mc=0}else{acts[+b.dataset.a][1]();mc++}jd()});jd();
+
+/* ---------- fuzzy fan ---------- */
+function fz(){const x=+$('temp').value;
+const c=x<=10?1:x>=22?0:(22-x)/12,hh=x<=22?0:x>=34?1:(x-22)/12,w=Math.max(0,Math.min((x-10)/12,(34-x)/12));
+const f=Math.round((w*50+hh*100)/(c+w+hh));
+$('tv').textContent=x;$('mc').style.width=c*100+'%';$('mw').style.width=w*100+'%';$('mh').style.width=hh*100+'%';
+$('fv').textContent=`Fan speed: ${f}%. It blends the three rules instead of picking one.`;
+const fan=$('fan');fan.style.animationDuration=(2.2-f/55)+'s';fan.style.animationPlayState=f>0?'running':'paused'}
+$('temp').addEventListener('input',fz);fz();
+</script>
+</body>
+</html>
