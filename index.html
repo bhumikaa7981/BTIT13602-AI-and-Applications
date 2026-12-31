@@ -165,7 +165,7 @@ function photoFallback(img){var i=(+img.dataset.t||0)+1;if(i<PHOTO_TRY.length){i
 </defs></svg>
 
 <nav><div class="wrap"><b><svg class="ico" aria-hidden="true"><use href="#i-bot"/></svg>AI and Applications</b>
-<a href="#play">Play</a><a href="#course">Course</a><a href="#syllabus">Syllabus</a><a href="#units">Units</a><a href="#labs">Labs</a><a href="#practice">Practice</a><a href="#solutions">&#127871; Binge-First Search</a><a href="#books">Books</a><a href="#teacher">Instructor</a></div></nav>
+<a href="#play">Play</a><a href="#course">Course</a><a href="#syllabus">Syllabus</a><a href="#units">Units</a><a href="#labs">Labs</a><a href="#practice">Practice</a><a href="#feedback">Feedback</a><a href="#solutions">&#127871; Binge-First Search</a><a href="#books">Books</a><a href="#teacher">Instructor</a></div></nav>
 
 <main>
 <div class="wrap">
@@ -290,6 +290,30 @@ function photoFallback(img){var i=(+img.dataset.t||0)+1;if(i<PHOTO_TRY.length){i
 <li>Software: Python NLTK, Prolog, WEKA</li></ul></div>
 </div></div></section>
 
+<section id="feedback" style="background:rgba(63,91,232,.08);border-block:2px solid var(--ink)"><div class="wrap">
+<style>
+#feedback textarea,#feedback select{font:inherit;width:100%;box-sizing:border-box;padding:10px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:#111;margin:4px 0 12px}
+#fbwall{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:18px}
+#fbwall .card{display:flex;gap:12px;align-items:flex-start}
+#fbwall .av{font-size:34px;line-height:1}
+#fbwall p{margin:4px 0 0;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.hp{position:absolute;left:-9999px}
+</style>
+<h2>Backpropagate to your teacher</h2>
+<p>Models improve with feedback. So do teachers. Tell me about my teaching, this webpage or the course.</p>
+<div class="card">
+<p style="margin-top:0"><b>Anonymous:</b> no name, email or roll number is asked. Please be honest, kind and constructive, so I can improve how I deliver the course. I read each message before it is posted.</p>
+<label for="fbtopic">This is about</label>
+<select id="fbtopic"><option>Teaching</option><option>This webpage</option><option>The course</option></select>
+<label for="fbtext">What should I keep, and what should I change?</label>
+<textarea id="fbtext" rows="4" maxlength="600"></textarea>
+<input class="hp" id="fbhp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn sm" type="button" id="fbsend">Send anonymously</button>
+<p class="status" id="fbmsg" aria-live="polite"></p>
+</div>
+<div id="fbwall"></div>
+</div></section>
+
 <section id="teacher"><div class="wrap">
 <h2>Meet your instructor</h2>
 <div class="teacher">
@@ -379,8 +403,25 @@ function playVid(k){const v=$('vid'+k);if(!v||v.querySelector('iframe'))return;
 v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.id+'?autoplay=1&rel=0" title="Solution video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-play]');if(a)setTimeout(()=>playVid(a.dataset.play),300)});
 
+/* ---------- anonymous feedback: paste your Apps Script web app URL below ---------- */
+const FB_URL='https://script.google.com/a/macros/scet.ac.in/s/AKfycbw06fQZs3C6WzMBqwzCk0Lc5e4s2hajqCgIVFqPa1vbwG-p5jnFp7jBLw5NPGTr4sVr4Q/exec';
+(function(){const msg=$('fbmsg'),btn=$('fbsend'),av=['🤖','🦉','🐙','🦊','🐼','🐢'];
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function wall(list){$('fbwall').replaceChildren(...list.map(f=>{const c=el('div','card'),d=el('div'),n=[...f.name].reduce((a,ch)=>a+ch.charCodeAt(0),0);
+d.append(el('b','',f.name),el('p','',f.topic+': '+f.text));c.append(el('span','av',av[n%av.length]),d);return c}))}
+if(FB_URL)fetch(FB_URL).then(r=>r.json()).then(wall).catch(()=>{});
+btn.addEventListener('click',async()=>{const text=$('fbtext').value.trim();
+if(text.length<10){msg.textContent='Add a little more detail (at least 10 characters).';return}
+if(!FB_URL){msg.textContent='The feedback box is not open yet. Please try again later.';return}
+btn.disabled=true;msg.textContent='Sending...';
+try{const r=await fetch(FB_URL,{method:'POST',body:JSON.stringify({text:text,topic:$('fbtopic').value,hp:$('fbhp').value})});
+if(!(await r.json()).ok)throw 0;
+$('fbtext').value='';msg.textContent='Sent. It will appear here once approved.'}
+catch(e){msg.textContent='That did not go through. Please try again later.'}
+btn.disabled=false})})();
+
 /* ---------- section icons ---------- */
-(function(){const m={course:'net',units:'gear',toys:'spark',labs:'chip',practice:'spark',solutions:'bulb',books:'spark',teacher:'bot'};
+(function(){const m={course:'net',units:'gear',toys:'spark',labs:'chip',practice:'spark',feedback:'bot',solutions:'bulb',books:'spark',teacher:'bot'};
 for(const k in m){const h=document.querySelector('#'+k+' h2');if(h)h.insertAdjacentHTML('afterbegin','<svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-'+m[k]+'"/></svg>')}})();
 </script>
 </body>
