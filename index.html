@@ -404,7 +404,7 @@ v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.id+
 document.addEventListener('click',e=>{const a=e.target.closest('[data-play]');if(a)setTimeout(()=>playVid(a.dataset.play),300)});
 
 /* ---------- anonymous feedback: paste your Apps Script web app URL below ---------- */
-const FB_URL='https://script.google.com/a/macros/scet.ac.in/s/AKfycbw06fQZs3C6WzMBqwzCk0Lc5e4s2hajqCgIVFqPa1vbwG-p5jnFp7jBLw5NPGTr4sVr4Q/exec';
+const FB_URL='https://script.google.com/macros/s/AKfycbzS3aMcFsY4Z0CBYydH8T8JfDWjZO-OR515gH9KOgkF3PzaSj-H_DUtUV7618e1ay7B_w/exec';
 (function(){const msg=$('fbmsg'),btn=$('fbsend'),av=['🤖','🦉','🐙','🦊','🐼','🐢'];
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
 function wall(list){$('fbwall').replaceChildren(...list.map(f=>{const c=el('div','card'),d=el('div'),n=[...f.name].reduce((a,ch)=>a+ch.charCodeAt(0),0);
